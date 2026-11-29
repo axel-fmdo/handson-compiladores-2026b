@@ -1,0 +1,2146 @@
+Terminals unused in grammar
+
+    T_ERROR_LEX
+
+
+Grammar
+
+    0 $accept: programa $end
+
+    1 programa: encabezados definiciones_funciones definicion_main
+
+    2 encabezados: ε
+    3            | encabezados encabezado
+
+    4 encabezado: INCLUDE LIBRERIA
+    5           | DEFINE ID literal
+    6           | CONST tipo ID '=' literal ';'
+    7           | error ';'
+
+    8 definiciones_funciones: ε
+    9                       | definiciones_funciones funcion
+
+   10 $@1: ε
+
+   11 $@2: ε
+
+   12 funcion: tipo ID '(' $@1 parametros_opt ')' $@2 bloque
+
+   13 parametros_opt: ε
+   14               | parametros
+
+   15 parametros: tipo ID
+   16           | parametros ',' tipo ID
+
+   17 $@3: ε
+
+   18 definicion_main: INT MAIN '(' ')' $@3 bloque
+
+   19 bloque: '{' sentencias RETURN expresion ';' '}'
+   20       | '{' sentencias RETURN expresion error '}'
+   21       | '{' sentencias '}'
+
+   22 sentencias: ε
+   23           | sentencias sentencia
+   24           | sentencias error sentencia
+
+   25 inicio_cond_if: ε
+
+   26 inicio_cond_while: ε
+
+   27 inicio_cond_for: ε
+
+   28 condicion_if: '(' inicio_cond_if expresion ')'
+
+   29 condicion_while: '(' inicio_cond_while expresion ')'
+
+   30 condicion_for: ';' inicio_cond_for expresion ';' asignacion ')'
+
+   31 sentencia: declaracion ';'
+   32          | asignacion ';'
+   33          | PRINTF '(' TEXTO argumentos_printf ')' ';'
+   34          | IF condicion_if bloque
+   35          | IF condicion_if bloque ELSE bloque
+   36          | WHILE condicion_while bloque
+   37          | FOR '(' inicio_for condicion_for bloque
+   38          | error ';'
+
+   39 declaracion: tipo ID
+   40            | tipo ID '=' expresion
+
+   41 asignacion: ID '=' expresion
+
+   42 inicio_for: ε
+   43           | declaracion
+   44           | asignacion
+
+   45 argumentos_printf: ε
+   46                  | ',' argumentos
+
+   47 argumentos_opt: ε
+   48               | argumentos
+
+   49 argumentos: expresion
+   50           | argumentos ',' expresion
+
+   51 tipo: INT
+   52     | DOUBLE
+
+   53 literal: ENTERO
+   54        | DECIMAL
+
+   55 expresion: literal
+   56          | ID
+   57          | ID '(' argumentos_opt ')'
+   58          | '(' expresion ')'
+   59          | expresion '+' expresion
+   60          | expresion '-' expresion
+   61          | expresion '*' expresion
+   62          | expresion '/' expresion
+   63          | expresion '%' expresion
+   64          | expresion EQ expresion
+   65          | expresion NE expresion
+   66          | expresion '<' expresion
+   67          | expresion '>' expresion
+   68          | expresion LE expresion
+   69          | expresion GE expresion
+   70          | expresion AND expresion
+   71          | expresion OR expresion
+   72          | NOT expresion
+   73          | '-' expresion
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    '%' (37) 63
+    '(' (40) 12 18 28 29 33 37 57 58
+    ')' (41) 12 18 28 29 30 33 57 58
+    '*' (42) 61
+    '+' (43) 59
+    ',' (44) 16 46 50
+    '-' (45) 60 73
+    '/' (47) 62
+    ';' (59) 6 7 19 30 31 32 33 38
+    '<' (60) 66
+    '=' (61) 6 40 41
+    '>' (62) 67
+    '{' (123) 19 20 21
+    '}' (125) 19 20 21
+    error (256) 7 20 24 38
+    INCLUDE (258) 4
+    DEFINE (259) 5
+    CONST (260) 6
+    INT (261) 18 51
+    DOUBLE (262) 52
+    RETURN (263) 19 20
+    MAIN (264) 18
+    PRINTF (265) 33
+    TEXTO (266) 33
+    ENTERO (267) 53
+    DECIMAL (268) 54
+    T_ERROR_LEX (269)
+    LIBRERIA <nombre> (270) 4
+    IF (271) 34 35
+    ELSE (272) 35
+    WHILE (273) 36
+    FOR (274) 37
+    EQ (275) 64
+    NE (276) 65
+    LE (277) 68
+    GE (278) 69
+    AND (279) 70
+    OR (280) 71
+    NOT (281) 72
+    ID <nombre> (282) 5 6 12 15 16 39 40 41 56 57
+    UMINUS (283)
+    LOWER_THAN_ELSE (284)
+
+
+Nonterminals, with rules where they appear
+
+    $accept (44)
+        on left: 0
+    programa (45)
+        on left: 1
+        on right: 0
+    encabezados (46)
+        on left: 2 3
+        on right: 1 3
+    encabezado (47)
+        on left: 4 5 6 7
+        on right: 3
+    definiciones_funciones (48)
+        on left: 8 9
+        on right: 1 9
+    funcion (49)
+        on left: 12
+        on right: 9
+    $@1 (50)
+        on left: 10
+        on right: 12
+    $@2 (51)
+        on left: 11
+        on right: 12
+    parametros_opt <lista> (52)
+        on left: 13 14
+        on right: 12
+    parametros <lista> (53)
+        on left: 15 16
+        on right: 14 16
+    definicion_main (54)
+        on left: 18
+        on right: 1
+    $@3 (55)
+        on left: 17
+        on right: 18
+    bloque (56)
+        on left: 19 20 21
+        on right: 12 18 34 35 36 37
+    sentencias (57)
+        on left: 22 23 24
+        on right: 19 20 21 23 24
+    inicio_cond_if (58)
+        on left: 25
+        on right: 28
+    inicio_cond_while (59)
+        on left: 26
+        on right: 29
+    inicio_cond_for (60)
+        on left: 27
+        on right: 30
+    condicion_if <tipo> (61)
+        on left: 28
+        on right: 34 35
+    condicion_while <tipo> (62)
+        on left: 29
+        on right: 36
+    condicion_for <tipo> (63)
+        on left: 30
+        on right: 37
+    sentencia (64)
+        on left: 31 32 33 34 35 36 37 38
+        on right: 23 24
+    declaracion (65)
+        on left: 39 40
+        on right: 31 43
+    asignacion (66)
+        on left: 41
+        on right: 30 32 44
+    inicio_for (67)
+        on left: 42 43 44
+        on right: 37
+    argumentos_printf (68)
+        on left: 45 46
+        on right: 33
+    argumentos_opt <lista> (69)
+        on left: 47 48
+        on right: 57
+    argumentos <lista> (70)
+        on left: 49 50
+        on right: 46 48 50
+    tipo <tipo> (71)
+        on left: 51 52
+        on right: 6 12 15 16 39 40
+    literal <tipo> (72)
+        on left: 53 54
+        on right: 5 6 55
+    expresion <tipo> (73)
+        on left: 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73
+        on right: 19 20 28 29 30 40 41 49 50 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73
+
+
+State 0
+
+    0 $accept: • programa $end
+
+    $default  reduce using rule 2 (encabezados)
+
+    programa     go to state 1
+    encabezados  go to state 2
+
+
+State 1
+
+    0 $accept: programa • $end
+
+    $end  shift, and go to state 3
+
+
+State 2
+
+    1 programa: encabezados • definiciones_funciones definicion_main
+    3 encabezados: encabezados • encabezado
+
+    error    shift, and go to state 4
+    INCLUDE  shift, and go to state 5
+    DEFINE   shift, and go to state 6
+    CONST    shift, and go to state 7
+
+    INT     reduce using rule 8 (definiciones_funciones)
+    DOUBLE  reduce using rule 8 (definiciones_funciones)
+
+    encabezado              go to state 8
+    definiciones_funciones  go to state 9
+
+
+State 3
+
+    0 $accept: programa $end •
+
+    $default  accept
+
+
+State 4
+
+    7 encabezado: error • ';'
+
+    ';'  shift, and go to state 10
+
+
+State 5
+
+    4 encabezado: INCLUDE • LIBRERIA
+
+    LIBRERIA  shift, and go to state 11
+
+
+State 6
+
+    5 encabezado: DEFINE • ID literal
+
+    ID  shift, and go to state 12
+
+
+State 7
+
+    6 encabezado: CONST • tipo ID '=' literal ';'
+
+    INT     shift, and go to state 13
+    DOUBLE  shift, and go to state 14
+
+    tipo  go to state 15
+
+
+State 8
+
+    3 encabezados: encabezados encabezado •
+
+    $default  reduce using rule 3 (encabezados)
+
+
+State 9
+
+    1 programa: encabezados definiciones_funciones • definicion_main
+    9 definiciones_funciones: definiciones_funciones • funcion
+
+    INT     shift, and go to state 16
+    DOUBLE  shift, and go to state 14
+
+    funcion          go to state 17
+    definicion_main  go to state 18
+    tipo             go to state 19
+
+
+State 10
+
+    7 encabezado: error ';' •
+
+    $default  reduce using rule 7 (encabezado)
+
+
+State 11
+
+    4 encabezado: INCLUDE LIBRERIA •
+
+    $default  reduce using rule 4 (encabezado)
+
+
+State 12
+
+    5 encabezado: DEFINE ID • literal
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+
+    literal  go to state 22
+
+
+State 13
+
+   51 tipo: INT •
+
+    $default  reduce using rule 51 (tipo)
+
+
+State 14
+
+   52 tipo: DOUBLE •
+
+    $default  reduce using rule 52 (tipo)
+
+
+State 15
+
+    6 encabezado: CONST tipo • ID '=' literal ';'
+
+    ID  shift, and go to state 23
+
+
+State 16
+
+   18 definicion_main: INT • MAIN '(' ')' $@3 bloque
+   51 tipo: INT •
+
+    MAIN  shift, and go to state 24
+
+    $default  reduce using rule 51 (tipo)
+
+
+State 17
+
+    9 definiciones_funciones: definiciones_funciones funcion •
+
+    $default  reduce using rule 9 (definiciones_funciones)
+
+
+State 18
+
+    1 programa: encabezados definiciones_funciones definicion_main •
+
+    $default  reduce using rule 1 (programa)
+
+
+State 19
+
+   12 funcion: tipo • ID '(' $@1 parametros_opt ')' $@2 bloque
+
+    ID  shift, and go to state 25
+
+
+State 20
+
+   53 literal: ENTERO •
+
+    $default  reduce using rule 53 (literal)
+
+
+State 21
+
+   54 literal: DECIMAL •
+
+    $default  reduce using rule 54 (literal)
+
+
+State 22
+
+    5 encabezado: DEFINE ID literal •
+
+    $default  reduce using rule 5 (encabezado)
+
+
+State 23
+
+    6 encabezado: CONST tipo ID • '=' literal ';'
+
+    '='  shift, and go to state 26
+
+
+State 24
+
+   18 definicion_main: INT MAIN • '(' ')' $@3 bloque
+
+    '('  shift, and go to state 27
+
+
+State 25
+
+   12 funcion: tipo ID • '(' $@1 parametros_opt ')' $@2 bloque
+
+    '('  shift, and go to state 28
+
+
+State 26
+
+    6 encabezado: CONST tipo ID '=' • literal ';'
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+
+    literal  go to state 29
+
+
+State 27
+
+   18 definicion_main: INT MAIN '(' • ')' $@3 bloque
+
+    ')'  shift, and go to state 30
+
+
+State 28
+
+   12 funcion: tipo ID '(' • $@1 parametros_opt ')' $@2 bloque
+
+    $default  reduce using rule 10 ($@1)
+
+    $@1  go to state 31
+
+
+State 29
+
+    6 encabezado: CONST tipo ID '=' literal • ';'
+
+    ';'  shift, and go to state 32
+
+
+State 30
+
+   18 definicion_main: INT MAIN '(' ')' • $@3 bloque
+
+    $default  reduce using rule 17 ($@3)
+
+    $@3  go to state 33
+
+
+State 31
+
+   12 funcion: tipo ID '(' $@1 • parametros_opt ')' $@2 bloque
+
+    INT     shift, and go to state 13
+    DOUBLE  shift, and go to state 14
+
+    $default  reduce using rule 13 (parametros_opt)
+
+    parametros_opt  go to state 34
+    parametros      go to state 35
+    tipo            go to state 36
+
+
+State 32
+
+    6 encabezado: CONST tipo ID '=' literal ';' •
+
+    $default  reduce using rule 6 (encabezado)
+
+
+State 33
+
+   18 definicion_main: INT MAIN '(' ')' $@3 • bloque
+
+    '{'  shift, and go to state 37
+
+    bloque  go to state 38
+
+
+State 34
+
+   12 funcion: tipo ID '(' $@1 parametros_opt • ')' $@2 bloque
+
+    ')'  shift, and go to state 39
+
+
+State 35
+
+   14 parametros_opt: parametros •
+   16 parametros: parametros • ',' tipo ID
+
+    ','  shift, and go to state 40
+
+    $default  reduce using rule 14 (parametros_opt)
+
+
+State 36
+
+   15 parametros: tipo • ID
+
+    ID  shift, and go to state 41
+
+
+State 37
+
+   19 bloque: '{' • sentencias RETURN expresion ';' '}'
+   20       | '{' • sentencias RETURN expresion error '}'
+   21       | '{' • sentencias '}'
+
+    $default  reduce using rule 22 (sentencias)
+
+    sentencias  go to state 42
+
+
+State 38
+
+   18 definicion_main: INT MAIN '(' ')' $@3 bloque •
+
+    $default  reduce using rule 18 (definicion_main)
+
+
+State 39
+
+   12 funcion: tipo ID '(' $@1 parametros_opt ')' • $@2 bloque
+
+    $default  reduce using rule 11 ($@2)
+
+    $@2  go to state 43
+
+
+State 40
+
+   16 parametros: parametros ',' • tipo ID
+
+    INT     shift, and go to state 13
+    DOUBLE  shift, and go to state 14
+
+    tipo  go to state 44
+
+
+State 41
+
+   15 parametros: tipo ID •
+
+    $default  reduce using rule 15 (parametros)
+
+
+State 42
+
+   19 bloque: '{' sentencias • RETURN expresion ';' '}'
+   20       | '{' sentencias • RETURN expresion error '}'
+   21       | '{' sentencias • '}'
+   23 sentencias: sentencias • sentencia
+   24           | sentencias • error sentencia
+
+    error   shift, and go to state 45
+    INT     shift, and go to state 13
+    DOUBLE  shift, and go to state 14
+    RETURN  shift, and go to state 46
+    PRINTF  shift, and go to state 47
+    IF      shift, and go to state 48
+    WHILE   shift, and go to state 49
+    FOR     shift, and go to state 50
+    ID      shift, and go to state 51
+    '}'     shift, and go to state 52
+
+    sentencia    go to state 53
+    declaracion  go to state 54
+    asignacion   go to state 55
+    tipo         go to state 56
+
+
+State 43
+
+   12 funcion: tipo ID '(' $@1 parametros_opt ')' $@2 • bloque
+
+    '{'  shift, and go to state 37
+
+    bloque  go to state 57
+
+
+State 44
+
+   16 parametros: parametros ',' tipo • ID
+
+    ID  shift, and go to state 58
+
+
+State 45
+
+   24 sentencias: sentencias error • sentencia
+   38 sentencia: error • ';'
+
+    error   shift, and go to state 59
+    INT     shift, and go to state 13
+    DOUBLE  shift, and go to state 14
+    PRINTF  shift, and go to state 47
+    IF      shift, and go to state 48
+    WHILE   shift, and go to state 49
+    FOR     shift, and go to state 50
+    ID      shift, and go to state 51
+    ';'     shift, and go to state 60
+
+    sentencia    go to state 61
+    declaracion  go to state 54
+    asignacion   go to state 55
+    tipo         go to state 56
+
+
+State 46
+
+   19 bloque: '{' sentencias RETURN • expresion ';' '}'
+   20       | '{' sentencias RETURN • expresion error '}'
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+    NOT      shift, and go to state 62
+    ID       shift, and go to state 63
+    '-'      shift, and go to state 64
+    '('      shift, and go to state 65
+
+    literal    go to state 66
+    expresion  go to state 67
+
+
+State 47
+
+   33 sentencia: PRINTF • '(' TEXTO argumentos_printf ')' ';'
+
+    '('  shift, and go to state 68
+
+
+State 48
+
+   34 sentencia: IF • condicion_if bloque
+   35          | IF • condicion_if bloque ELSE bloque
+
+    '('  shift, and go to state 69
+
+    condicion_if  go to state 70
+
+
+State 49
+
+   36 sentencia: WHILE • condicion_while bloque
+
+    '('  shift, and go to state 71
+
+    condicion_while  go to state 72
+
+
+State 50
+
+   37 sentencia: FOR • '(' inicio_for condicion_for bloque
+
+    '('  shift, and go to state 73
+
+
+State 51
+
+   41 asignacion: ID • '=' expresion
+
+    '='  shift, and go to state 74
+
+
+State 52
+
+   21 bloque: '{' sentencias '}' •
+
+    $default  reduce using rule 21 (bloque)
+
+
+State 53
+
+   23 sentencias: sentencias sentencia •
+
+    $default  reduce using rule 23 (sentencias)
+
+
+State 54
+
+   31 sentencia: declaracion • ';'
+
+    ';'  shift, and go to state 75
+
+
+State 55
+
+   32 sentencia: asignacion • ';'
+
+    ';'  shift, and go to state 76
+
+
+State 56
+
+   39 declaracion: tipo • ID
+   40            | tipo • ID '=' expresion
+
+    ID  shift, and go to state 77
+
+
+State 57
+
+   12 funcion: tipo ID '(' $@1 parametros_opt ')' $@2 bloque •
+
+    $default  reduce using rule 12 (funcion)
+
+
+State 58
+
+   16 parametros: parametros ',' tipo ID •
+
+    $default  reduce using rule 16 (parametros)
+
+
+State 59
+
+   38 sentencia: error • ';'
+
+    ';'  shift, and go to state 60
+
+
+State 60
+
+   38 sentencia: error ';' •
+
+    $default  reduce using rule 38 (sentencia)
+
+
+State 61
+
+   24 sentencias: sentencias error sentencia •
+
+    $default  reduce using rule 24 (sentencias)
+
+
+State 62
+
+   72 expresion: NOT • expresion
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+    NOT      shift, and go to state 62
+    ID       shift, and go to state 63
+    '-'      shift, and go to state 64
+    '('      shift, and go to state 65
+
+    literal    go to state 66
+    expresion  go to state 78
+
+
+State 63
+
+   56 expresion: ID •
+   57          | ID • '(' argumentos_opt ')'
+
+    '('  shift, and go to state 79
+
+    $default  reduce using rule 56 (expresion)
+
+
+State 64
+
+   73 expresion: '-' • expresion
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+    NOT      shift, and go to state 62
+    ID       shift, and go to state 63
+    '-'      shift, and go to state 64
+    '('      shift, and go to state 65
+
+    literal    go to state 66
+    expresion  go to state 80
+
+
+State 65
+
+   58 expresion: '(' • expresion ')'
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+    NOT      shift, and go to state 62
+    ID       shift, and go to state 63
+    '-'      shift, and go to state 64
+    '('      shift, and go to state 65
+
+    literal    go to state 66
+    expresion  go to state 81
+
+
+State 66
+
+   55 expresion: literal •
+
+    $default  reduce using rule 55 (expresion)
+
+
+State 67
+
+   19 bloque: '{' sentencias RETURN expresion • ';' '}'
+   20       | '{' sentencias RETURN expresion • error '}'
+   59 expresion: expresion • '+' expresion
+   60          | expresion • '-' expresion
+   61          | expresion • '*' expresion
+   62          | expresion • '/' expresion
+   63          | expresion • '%' expresion
+   64          | expresion • EQ expresion
+   65          | expresion • NE expresion
+   66          | expresion • '<' expresion
+   67          | expresion • '>' expresion
+   68          | expresion • LE expresion
+   69          | expresion • GE expresion
+   70          | expresion • AND expresion
+   71          | expresion • OR expresion
+
+    error  shift, and go to state 82
+    EQ     shift, and go to state 83
+    NE     shift, and go to state 84
+    LE     shift, and go to state 85
+    GE     shift, and go to state 86
+    AND    shift, and go to state 87
+    OR     shift, and go to state 88
+    '<'    shift, and go to state 89
+    '>'    shift, and go to state 90
+    '+'    shift, and go to state 91
+    '-'    shift, and go to state 92
+    '*'    shift, and go to state 93
+    '/'    shift, and go to state 94
+    '%'    shift, and go to state 95
+    ';'    shift, and go to state 96
+
+
+State 68
+
+   33 sentencia: PRINTF '(' • TEXTO argumentos_printf ')' ';'
+
+    TEXTO  shift, and go to state 97
+
+
+State 69
+
+   28 condicion_if: '(' • inicio_cond_if expresion ')'
+
+    $default  reduce using rule 25 (inicio_cond_if)
+
+    inicio_cond_if  go to state 98
+
+
+State 70
+
+   34 sentencia: IF condicion_if • bloque
+   35          | IF condicion_if • bloque ELSE bloque
+
+    '{'  shift, and go to state 37
+
+    bloque  go to state 99
+
+
+State 71
+
+   29 condicion_while: '(' • inicio_cond_while expresion ')'
+
+    $default  reduce using rule 26 (inicio_cond_while)
+
+    inicio_cond_while  go to state 100
+
+
+State 72
+
+   36 sentencia: WHILE condicion_while • bloque
+
+    '{'  shift, and go to state 37
+
+    bloque  go to state 101
+
+
+State 73
+
+   37 sentencia: FOR '(' • inicio_for condicion_for bloque
+
+    INT     shift, and go to state 13
+    DOUBLE  shift, and go to state 14
+    ID      shift, and go to state 51
+
+    $default  reduce using rule 42 (inicio_for)
+
+    declaracion  go to state 102
+    asignacion   go to state 103
+    inicio_for   go to state 104
+    tipo         go to state 56
+
+
+State 74
+
+   41 asignacion: ID '=' • expresion
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+    NOT      shift, and go to state 62
+    ID       shift, and go to state 63
+    '-'      shift, and go to state 64
+    '('      shift, and go to state 65
+
+    literal    go to state 66
+    expresion  go to state 105
+
+
+State 75
+
+   31 sentencia: declaracion ';' •
+
+    $default  reduce using rule 31 (sentencia)
+
+
+State 76
+
+   32 sentencia: asignacion ';' •
+
+    $default  reduce using rule 32 (sentencia)
+
+
+State 77
+
+   39 declaracion: tipo ID •
+   40            | tipo ID • '=' expresion
+
+    '='  shift, and go to state 106
+
+    $default  reduce using rule 39 (declaracion)
+
+
+State 78
+
+   59 expresion: expresion • '+' expresion
+   60          | expresion • '-' expresion
+   61          | expresion • '*' expresion
+   62          | expresion • '/' expresion
+   63          | expresion • '%' expresion
+   64          | expresion • EQ expresion
+   65          | expresion • NE expresion
+   66          | expresion • '<' expresion
+   67          | expresion • '>' expresion
+   68          | expresion • LE expresion
+   69          | expresion • GE expresion
+   70          | expresion • AND expresion
+   71          | expresion • OR expresion
+   72          | NOT expresion •
+
+    $default  reduce using rule 72 (expresion)
+
+
+State 79
+
+   57 expresion: ID '(' • argumentos_opt ')'
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+    NOT      shift, and go to state 62
+    ID       shift, and go to state 63
+    '-'      shift, and go to state 64
+    '('      shift, and go to state 65
+
+    $default  reduce using rule 47 (argumentos_opt)
+
+    argumentos_opt  go to state 107
+    argumentos      go to state 108
+    literal         go to state 66
+    expresion       go to state 109
+
+
+State 80
+
+   59 expresion: expresion • '+' expresion
+   60          | expresion • '-' expresion
+   61          | expresion • '*' expresion
+   62          | expresion • '/' expresion
+   63          | expresion • '%' expresion
+   64          | expresion • EQ expresion
+   65          | expresion • NE expresion
+   66          | expresion • '<' expresion
+   67          | expresion • '>' expresion
+   68          | expresion • LE expresion
+   69          | expresion • GE expresion
+   70          | expresion • AND expresion
+   71          | expresion • OR expresion
+   73          | '-' expresion •
+
+    $default  reduce using rule 73 (expresion)
+
+
+State 81
+
+   58 expresion: '(' expresion • ')'
+   59          | expresion • '+' expresion
+   60          | expresion • '-' expresion
+   61          | expresion • '*' expresion
+   62          | expresion • '/' expresion
+   63          | expresion • '%' expresion
+   64          | expresion • EQ expresion
+   65          | expresion • NE expresion
+   66          | expresion • '<' expresion
+   67          | expresion • '>' expresion
+   68          | expresion • LE expresion
+   69          | expresion • GE expresion
+   70          | expresion • AND expresion
+   71          | expresion • OR expresion
+
+    EQ   shift, and go to state 83
+    NE   shift, and go to state 84
+    LE   shift, and go to state 85
+    GE   shift, and go to state 86
+    AND  shift, and go to state 87
+    OR   shift, and go to state 88
+    '<'  shift, and go to state 89
+    '>'  shift, and go to state 90
+    '+'  shift, and go to state 91
+    '-'  shift, and go to state 92
+    '*'  shift, and go to state 93
+    '/'  shift, and go to state 94
+    '%'  shift, and go to state 95
+    ')'  shift, and go to state 110
+
+
+State 82
+
+   20 bloque: '{' sentencias RETURN expresion error • '}'
+
+    '}'  shift, and go to state 111
+
+
+State 83
+
+   64 expresion: expresion EQ • expresion
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+    NOT      shift, and go to state 62
+    ID       shift, and go to state 63
+    '-'      shift, and go to state 64
+    '('      shift, and go to state 65
+
+    literal    go to state 66
+    expresion  go to state 112
+
+
+State 84
+
+   65 expresion: expresion NE • expresion
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+    NOT      shift, and go to state 62
+    ID       shift, and go to state 63
+    '-'      shift, and go to state 64
+    '('      shift, and go to state 65
+
+    literal    go to state 66
+    expresion  go to state 113
+
+
+State 85
+
+   68 expresion: expresion LE • expresion
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+    NOT      shift, and go to state 62
+    ID       shift, and go to state 63
+    '-'      shift, and go to state 64
+    '('      shift, and go to state 65
+
+    literal    go to state 66
+    expresion  go to state 114
+
+
+State 86
+
+   69 expresion: expresion GE • expresion
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+    NOT      shift, and go to state 62
+    ID       shift, and go to state 63
+    '-'      shift, and go to state 64
+    '('      shift, and go to state 65
+
+    literal    go to state 66
+    expresion  go to state 115
+
+
+State 87
+
+   70 expresion: expresion AND • expresion
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+    NOT      shift, and go to state 62
+    ID       shift, and go to state 63
+    '-'      shift, and go to state 64
+    '('      shift, and go to state 65
+
+    literal    go to state 66
+    expresion  go to state 116
+
+
+State 88
+
+   71 expresion: expresion OR • expresion
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+    NOT      shift, and go to state 62
+    ID       shift, and go to state 63
+    '-'      shift, and go to state 64
+    '('      shift, and go to state 65
+
+    literal    go to state 66
+    expresion  go to state 117
+
+
+State 89
+
+   66 expresion: expresion '<' • expresion
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+    NOT      shift, and go to state 62
+    ID       shift, and go to state 63
+    '-'      shift, and go to state 64
+    '('      shift, and go to state 65
+
+    literal    go to state 66
+    expresion  go to state 118
+
+
+State 90
+
+   67 expresion: expresion '>' • expresion
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+    NOT      shift, and go to state 62
+    ID       shift, and go to state 63
+    '-'      shift, and go to state 64
+    '('      shift, and go to state 65
+
+    literal    go to state 66
+    expresion  go to state 119
+
+
+State 91
+
+   59 expresion: expresion '+' • expresion
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+    NOT      shift, and go to state 62
+    ID       shift, and go to state 63
+    '-'      shift, and go to state 64
+    '('      shift, and go to state 65
+
+    literal    go to state 66
+    expresion  go to state 120
+
+
+State 92
+
+   60 expresion: expresion '-' • expresion
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+    NOT      shift, and go to state 62
+    ID       shift, and go to state 63
+    '-'      shift, and go to state 64
+    '('      shift, and go to state 65
+
+    literal    go to state 66
+    expresion  go to state 121
+
+
+State 93
+
+   61 expresion: expresion '*' • expresion
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+    NOT      shift, and go to state 62
+    ID       shift, and go to state 63
+    '-'      shift, and go to state 64
+    '('      shift, and go to state 65
+
+    literal    go to state 66
+    expresion  go to state 122
+
+
+State 94
+
+   62 expresion: expresion '/' • expresion
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+    NOT      shift, and go to state 62
+    ID       shift, and go to state 63
+    '-'      shift, and go to state 64
+    '('      shift, and go to state 65
+
+    literal    go to state 66
+    expresion  go to state 123
+
+
+State 95
+
+   63 expresion: expresion '%' • expresion
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+    NOT      shift, and go to state 62
+    ID       shift, and go to state 63
+    '-'      shift, and go to state 64
+    '('      shift, and go to state 65
+
+    literal    go to state 66
+    expresion  go to state 124
+
+
+State 96
+
+   19 bloque: '{' sentencias RETURN expresion ';' • '}'
+
+    '}'  shift, and go to state 125
+
+
+State 97
+
+   33 sentencia: PRINTF '(' TEXTO • argumentos_printf ')' ';'
+
+    ','  shift, and go to state 126
+
+    $default  reduce using rule 45 (argumentos_printf)
+
+    argumentos_printf  go to state 127
+
+
+State 98
+
+   28 condicion_if: '(' inicio_cond_if • expresion ')'
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+    NOT      shift, and go to state 62
+    ID       shift, and go to state 63
+    '-'      shift, and go to state 64
+    '('      shift, and go to state 65
+
+    literal    go to state 66
+    expresion  go to state 128
+
+
+State 99
+
+   34 sentencia: IF condicion_if bloque •
+   35          | IF condicion_if bloque • ELSE bloque
+
+    ELSE  shift, and go to state 129
+
+    $default  reduce using rule 34 (sentencia)
+
+
+State 100
+
+   29 condicion_while: '(' inicio_cond_while • expresion ')'
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+    NOT      shift, and go to state 62
+    ID       shift, and go to state 63
+    '-'      shift, and go to state 64
+    '('      shift, and go to state 65
+
+    literal    go to state 66
+    expresion  go to state 130
+
+
+State 101
+
+   36 sentencia: WHILE condicion_while bloque •
+
+    $default  reduce using rule 36 (sentencia)
+
+
+State 102
+
+   43 inicio_for: declaracion •
+
+    $default  reduce using rule 43 (inicio_for)
+
+
+State 103
+
+   44 inicio_for: asignacion •
+
+    $default  reduce using rule 44 (inicio_for)
+
+
+State 104
+
+   37 sentencia: FOR '(' inicio_for • condicion_for bloque
+
+    ';'  shift, and go to state 131
+
+    condicion_for  go to state 132
+
+
+State 105
+
+   41 asignacion: ID '=' expresion •
+   59 expresion: expresion • '+' expresion
+   60          | expresion • '-' expresion
+   61          | expresion • '*' expresion
+   62          | expresion • '/' expresion
+   63          | expresion • '%' expresion
+   64          | expresion • EQ expresion
+   65          | expresion • NE expresion
+   66          | expresion • '<' expresion
+   67          | expresion • '>' expresion
+   68          | expresion • LE expresion
+   69          | expresion • GE expresion
+   70          | expresion • AND expresion
+   71          | expresion • OR expresion
+
+    EQ   shift, and go to state 83
+    NE   shift, and go to state 84
+    LE   shift, and go to state 85
+    GE   shift, and go to state 86
+    AND  shift, and go to state 87
+    OR   shift, and go to state 88
+    '<'  shift, and go to state 89
+    '>'  shift, and go to state 90
+    '+'  shift, and go to state 91
+    '-'  shift, and go to state 92
+    '*'  shift, and go to state 93
+    '/'  shift, and go to state 94
+    '%'  shift, and go to state 95
+
+    $default  reduce using rule 41 (asignacion)
+
+
+State 106
+
+   40 declaracion: tipo ID '=' • expresion
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+    NOT      shift, and go to state 62
+    ID       shift, and go to state 63
+    '-'      shift, and go to state 64
+    '('      shift, and go to state 65
+
+    literal    go to state 66
+    expresion  go to state 133
+
+
+State 107
+
+   57 expresion: ID '(' argumentos_opt • ')'
+
+    ')'  shift, and go to state 134
+
+
+State 108
+
+   48 argumentos_opt: argumentos •
+   50 argumentos: argumentos • ',' expresion
+
+    ','  shift, and go to state 135
+
+    $default  reduce using rule 48 (argumentos_opt)
+
+
+State 109
+
+   49 argumentos: expresion •
+   59 expresion: expresion • '+' expresion
+   60          | expresion • '-' expresion
+   61          | expresion • '*' expresion
+   62          | expresion • '/' expresion
+   63          | expresion • '%' expresion
+   64          | expresion • EQ expresion
+   65          | expresion • NE expresion
+   66          | expresion • '<' expresion
+   67          | expresion • '>' expresion
+   68          | expresion • LE expresion
+   69          | expresion • GE expresion
+   70          | expresion • AND expresion
+   71          | expresion • OR expresion
+
+    EQ   shift, and go to state 83
+    NE   shift, and go to state 84
+    LE   shift, and go to state 85
+    GE   shift, and go to state 86
+    AND  shift, and go to state 87
+    OR   shift, and go to state 88
+    '<'  shift, and go to state 89
+    '>'  shift, and go to state 90
+    '+'  shift, and go to state 91
+    '-'  shift, and go to state 92
+    '*'  shift, and go to state 93
+    '/'  shift, and go to state 94
+    '%'  shift, and go to state 95
+
+    $default  reduce using rule 49 (argumentos)
+
+
+State 110
+
+   58 expresion: '(' expresion ')' •
+
+    $default  reduce using rule 58 (expresion)
+
+
+State 111
+
+   20 bloque: '{' sentencias RETURN expresion error '}' •
+
+    $default  reduce using rule 20 (bloque)
+
+
+State 112
+
+   59 expresion: expresion • '+' expresion
+   60          | expresion • '-' expresion
+   61          | expresion • '*' expresion
+   62          | expresion • '/' expresion
+   63          | expresion • '%' expresion
+   64          | expresion • EQ expresion
+   64          | expresion EQ expresion •
+   65          | expresion • NE expresion
+   66          | expresion • '<' expresion
+   67          | expresion • '>' expresion
+   68          | expresion • LE expresion
+   69          | expresion • GE expresion
+   70          | expresion • AND expresion
+   71          | expresion • OR expresion
+
+    '+'  shift, and go to state 91
+    '-'  shift, and go to state 92
+    '*'  shift, and go to state 93
+    '/'  shift, and go to state 94
+    '%'  shift, and go to state 95
+
+    $default  reduce using rule 64 (expresion)
+
+
+State 113
+
+   59 expresion: expresion • '+' expresion
+   60          | expresion • '-' expresion
+   61          | expresion • '*' expresion
+   62          | expresion • '/' expresion
+   63          | expresion • '%' expresion
+   64          | expresion • EQ expresion
+   65          | expresion • NE expresion
+   65          | expresion NE expresion •
+   66          | expresion • '<' expresion
+   67          | expresion • '>' expresion
+   68          | expresion • LE expresion
+   69          | expresion • GE expresion
+   70          | expresion • AND expresion
+   71          | expresion • OR expresion
+
+    '+'  shift, and go to state 91
+    '-'  shift, and go to state 92
+    '*'  shift, and go to state 93
+    '/'  shift, and go to state 94
+    '%'  shift, and go to state 95
+
+    $default  reduce using rule 65 (expresion)
+
+
+State 114
+
+   59 expresion: expresion • '+' expresion
+   60          | expresion • '-' expresion
+   61          | expresion • '*' expresion
+   62          | expresion • '/' expresion
+   63          | expresion • '%' expresion
+   64          | expresion • EQ expresion
+   65          | expresion • NE expresion
+   66          | expresion • '<' expresion
+   67          | expresion • '>' expresion
+   68          | expresion • LE expresion
+   68          | expresion LE expresion •
+   69          | expresion • GE expresion
+   70          | expresion • AND expresion
+   71          | expresion • OR expresion
+
+    '+'  shift, and go to state 91
+    '-'  shift, and go to state 92
+    '*'  shift, and go to state 93
+    '/'  shift, and go to state 94
+    '%'  shift, and go to state 95
+
+    $default  reduce using rule 68 (expresion)
+
+
+State 115
+
+   59 expresion: expresion • '+' expresion
+   60          | expresion • '-' expresion
+   61          | expresion • '*' expresion
+   62          | expresion • '/' expresion
+   63          | expresion • '%' expresion
+   64          | expresion • EQ expresion
+   65          | expresion • NE expresion
+   66          | expresion • '<' expresion
+   67          | expresion • '>' expresion
+   68          | expresion • LE expresion
+   69          | expresion • GE expresion
+   69          | expresion GE expresion •
+   70          | expresion • AND expresion
+   71          | expresion • OR expresion
+
+    '+'  shift, and go to state 91
+    '-'  shift, and go to state 92
+    '*'  shift, and go to state 93
+    '/'  shift, and go to state 94
+    '%'  shift, and go to state 95
+
+    $default  reduce using rule 69 (expresion)
+
+
+State 116
+
+   59 expresion: expresion • '+' expresion
+   60          | expresion • '-' expresion
+   61          | expresion • '*' expresion
+   62          | expresion • '/' expresion
+   63          | expresion • '%' expresion
+   64          | expresion • EQ expresion
+   65          | expresion • NE expresion
+   66          | expresion • '<' expresion
+   67          | expresion • '>' expresion
+   68          | expresion • LE expresion
+   69          | expresion • GE expresion
+   70          | expresion • AND expresion
+   70          | expresion AND expresion •
+   71          | expresion • OR expresion
+
+    EQ   shift, and go to state 83
+    NE   shift, and go to state 84
+    LE   shift, and go to state 85
+    GE   shift, and go to state 86
+    '<'  shift, and go to state 89
+    '>'  shift, and go to state 90
+    '+'  shift, and go to state 91
+    '-'  shift, and go to state 92
+    '*'  shift, and go to state 93
+    '/'  shift, and go to state 94
+    '%'  shift, and go to state 95
+
+    $default  reduce using rule 70 (expresion)
+
+
+State 117
+
+   59 expresion: expresion • '+' expresion
+   60          | expresion • '-' expresion
+   61          | expresion • '*' expresion
+   62          | expresion • '/' expresion
+   63          | expresion • '%' expresion
+   64          | expresion • EQ expresion
+   65          | expresion • NE expresion
+   66          | expresion • '<' expresion
+   67          | expresion • '>' expresion
+   68          | expresion • LE expresion
+   69          | expresion • GE expresion
+   70          | expresion • AND expresion
+   71          | expresion • OR expresion
+   71          | expresion OR expresion •
+
+    EQ   shift, and go to state 83
+    NE   shift, and go to state 84
+    LE   shift, and go to state 85
+    GE   shift, and go to state 86
+    AND  shift, and go to state 87
+    '<'  shift, and go to state 89
+    '>'  shift, and go to state 90
+    '+'  shift, and go to state 91
+    '-'  shift, and go to state 92
+    '*'  shift, and go to state 93
+    '/'  shift, and go to state 94
+    '%'  shift, and go to state 95
+
+    $default  reduce using rule 71 (expresion)
+
+
+State 118
+
+   59 expresion: expresion • '+' expresion
+   60          | expresion • '-' expresion
+   61          | expresion • '*' expresion
+   62          | expresion • '/' expresion
+   63          | expresion • '%' expresion
+   64          | expresion • EQ expresion
+   65          | expresion • NE expresion
+   66          | expresion • '<' expresion
+   66          | expresion '<' expresion •
+   67          | expresion • '>' expresion
+   68          | expresion • LE expresion
+   69          | expresion • GE expresion
+   70          | expresion • AND expresion
+   71          | expresion • OR expresion
+
+    '+'  shift, and go to state 91
+    '-'  shift, and go to state 92
+    '*'  shift, and go to state 93
+    '/'  shift, and go to state 94
+    '%'  shift, and go to state 95
+
+    $default  reduce using rule 66 (expresion)
+
+
+State 119
+
+   59 expresion: expresion • '+' expresion
+   60          | expresion • '-' expresion
+   61          | expresion • '*' expresion
+   62          | expresion • '/' expresion
+   63          | expresion • '%' expresion
+   64          | expresion • EQ expresion
+   65          | expresion • NE expresion
+   66          | expresion • '<' expresion
+   67          | expresion • '>' expresion
+   67          | expresion '>' expresion •
+   68          | expresion • LE expresion
+   69          | expresion • GE expresion
+   70          | expresion • AND expresion
+   71          | expresion • OR expresion
+
+    '+'  shift, and go to state 91
+    '-'  shift, and go to state 92
+    '*'  shift, and go to state 93
+    '/'  shift, and go to state 94
+    '%'  shift, and go to state 95
+
+    $default  reduce using rule 67 (expresion)
+
+
+State 120
+
+   59 expresion: expresion • '+' expresion
+   59          | expresion '+' expresion •
+   60          | expresion • '-' expresion
+   61          | expresion • '*' expresion
+   62          | expresion • '/' expresion
+   63          | expresion • '%' expresion
+   64          | expresion • EQ expresion
+   65          | expresion • NE expresion
+   66          | expresion • '<' expresion
+   67          | expresion • '>' expresion
+   68          | expresion • LE expresion
+   69          | expresion • GE expresion
+   70          | expresion • AND expresion
+   71          | expresion • OR expresion
+
+    '*'  shift, and go to state 93
+    '/'  shift, and go to state 94
+    '%'  shift, and go to state 95
+
+    $default  reduce using rule 59 (expresion)
+
+
+State 121
+
+   59 expresion: expresion • '+' expresion
+   60          | expresion • '-' expresion
+   60          | expresion '-' expresion •
+   61          | expresion • '*' expresion
+   62          | expresion • '/' expresion
+   63          | expresion • '%' expresion
+   64          | expresion • EQ expresion
+   65          | expresion • NE expresion
+   66          | expresion • '<' expresion
+   67          | expresion • '>' expresion
+   68          | expresion • LE expresion
+   69          | expresion • GE expresion
+   70          | expresion • AND expresion
+   71          | expresion • OR expresion
+
+    '*'  shift, and go to state 93
+    '/'  shift, and go to state 94
+    '%'  shift, and go to state 95
+
+    $default  reduce using rule 60 (expresion)
+
+
+State 122
+
+   59 expresion: expresion • '+' expresion
+   60          | expresion • '-' expresion
+   61          | expresion • '*' expresion
+   61          | expresion '*' expresion •
+   62          | expresion • '/' expresion
+   63          | expresion • '%' expresion
+   64          | expresion • EQ expresion
+   65          | expresion • NE expresion
+   66          | expresion • '<' expresion
+   67          | expresion • '>' expresion
+   68          | expresion • LE expresion
+   69          | expresion • GE expresion
+   70          | expresion • AND expresion
+   71          | expresion • OR expresion
+
+    $default  reduce using rule 61 (expresion)
+
+
+State 123
+
+   59 expresion: expresion • '+' expresion
+   60          | expresion • '-' expresion
+   61          | expresion • '*' expresion
+   62          | expresion • '/' expresion
+   62          | expresion '/' expresion •
+   63          | expresion • '%' expresion
+   64          | expresion • EQ expresion
+   65          | expresion • NE expresion
+   66          | expresion • '<' expresion
+   67          | expresion • '>' expresion
+   68          | expresion • LE expresion
+   69          | expresion • GE expresion
+   70          | expresion • AND expresion
+   71          | expresion • OR expresion
+
+    $default  reduce using rule 62 (expresion)
+
+
+State 124
+
+   59 expresion: expresion • '+' expresion
+   60          | expresion • '-' expresion
+   61          | expresion • '*' expresion
+   62          | expresion • '/' expresion
+   63          | expresion • '%' expresion
+   63          | expresion '%' expresion •
+   64          | expresion • EQ expresion
+   65          | expresion • NE expresion
+   66          | expresion • '<' expresion
+   67          | expresion • '>' expresion
+   68          | expresion • LE expresion
+   69          | expresion • GE expresion
+   70          | expresion • AND expresion
+   71          | expresion • OR expresion
+
+    $default  reduce using rule 63 (expresion)
+
+
+State 125
+
+   19 bloque: '{' sentencias RETURN expresion ';' '}' •
+
+    $default  reduce using rule 19 (bloque)
+
+
+State 126
+
+   46 argumentos_printf: ',' • argumentos
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+    NOT      shift, and go to state 62
+    ID       shift, and go to state 63
+    '-'      shift, and go to state 64
+    '('      shift, and go to state 65
+
+    argumentos  go to state 136
+    literal     go to state 66
+    expresion   go to state 109
+
+
+State 127
+
+   33 sentencia: PRINTF '(' TEXTO argumentos_printf • ')' ';'
+
+    ')'  shift, and go to state 137
+
+
+State 128
+
+   28 condicion_if: '(' inicio_cond_if expresion • ')'
+   59 expresion: expresion • '+' expresion
+   60          | expresion • '-' expresion
+   61          | expresion • '*' expresion
+   62          | expresion • '/' expresion
+   63          | expresion • '%' expresion
+   64          | expresion • EQ expresion
+   65          | expresion • NE expresion
+   66          | expresion • '<' expresion
+   67          | expresion • '>' expresion
+   68          | expresion • LE expresion
+   69          | expresion • GE expresion
+   70          | expresion • AND expresion
+   71          | expresion • OR expresion
+
+    EQ   shift, and go to state 83
+    NE   shift, and go to state 84
+    LE   shift, and go to state 85
+    GE   shift, and go to state 86
+    AND  shift, and go to state 87
+    OR   shift, and go to state 88
+    '<'  shift, and go to state 89
+    '>'  shift, and go to state 90
+    '+'  shift, and go to state 91
+    '-'  shift, and go to state 92
+    '*'  shift, and go to state 93
+    '/'  shift, and go to state 94
+    '%'  shift, and go to state 95
+    ')'  shift, and go to state 138
+
+
+State 129
+
+   35 sentencia: IF condicion_if bloque ELSE • bloque
+
+    '{'  shift, and go to state 37
+
+    bloque  go to state 139
+
+
+State 130
+
+   29 condicion_while: '(' inicio_cond_while expresion • ')'
+   59 expresion: expresion • '+' expresion
+   60          | expresion • '-' expresion
+   61          | expresion • '*' expresion
+   62          | expresion • '/' expresion
+   63          | expresion • '%' expresion
+   64          | expresion • EQ expresion
+   65          | expresion • NE expresion
+   66          | expresion • '<' expresion
+   67          | expresion • '>' expresion
+   68          | expresion • LE expresion
+   69          | expresion • GE expresion
+   70          | expresion • AND expresion
+   71          | expresion • OR expresion
+
+    EQ   shift, and go to state 83
+    NE   shift, and go to state 84
+    LE   shift, and go to state 85
+    GE   shift, and go to state 86
+    AND  shift, and go to state 87
+    OR   shift, and go to state 88
+    '<'  shift, and go to state 89
+    '>'  shift, and go to state 90
+    '+'  shift, and go to state 91
+    '-'  shift, and go to state 92
+    '*'  shift, and go to state 93
+    '/'  shift, and go to state 94
+    '%'  shift, and go to state 95
+    ')'  shift, and go to state 140
+
+
+State 131
+
+   30 condicion_for: ';' • inicio_cond_for expresion ';' asignacion ')'
+
+    $default  reduce using rule 27 (inicio_cond_for)
+
+    inicio_cond_for  go to state 141
+
+
+State 132
+
+   37 sentencia: FOR '(' inicio_for condicion_for • bloque
+
+    '{'  shift, and go to state 37
+
+    bloque  go to state 142
+
+
+State 133
+
+   40 declaracion: tipo ID '=' expresion •
+   59 expresion: expresion • '+' expresion
+   60          | expresion • '-' expresion
+   61          | expresion • '*' expresion
+   62          | expresion • '/' expresion
+   63          | expresion • '%' expresion
+   64          | expresion • EQ expresion
+   65          | expresion • NE expresion
+   66          | expresion • '<' expresion
+   67          | expresion • '>' expresion
+   68          | expresion • LE expresion
+   69          | expresion • GE expresion
+   70          | expresion • AND expresion
+   71          | expresion • OR expresion
+
+    EQ   shift, and go to state 83
+    NE   shift, and go to state 84
+    LE   shift, and go to state 85
+    GE   shift, and go to state 86
+    AND  shift, and go to state 87
+    OR   shift, and go to state 88
+    '<'  shift, and go to state 89
+    '>'  shift, and go to state 90
+    '+'  shift, and go to state 91
+    '-'  shift, and go to state 92
+    '*'  shift, and go to state 93
+    '/'  shift, and go to state 94
+    '%'  shift, and go to state 95
+
+    $default  reduce using rule 40 (declaracion)
+
+
+State 134
+
+   57 expresion: ID '(' argumentos_opt ')' •
+
+    $default  reduce using rule 57 (expresion)
+
+
+State 135
+
+   50 argumentos: argumentos ',' • expresion
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+    NOT      shift, and go to state 62
+    ID       shift, and go to state 63
+    '-'      shift, and go to state 64
+    '('      shift, and go to state 65
+
+    literal    go to state 66
+    expresion  go to state 143
+
+
+State 136
+
+   46 argumentos_printf: ',' argumentos •
+   50 argumentos: argumentos • ',' expresion
+
+    ','  shift, and go to state 135
+
+    $default  reduce using rule 46 (argumentos_printf)
+
+
+State 137
+
+   33 sentencia: PRINTF '(' TEXTO argumentos_printf ')' • ';'
+
+    ';'  shift, and go to state 144
+
+
+State 138
+
+   28 condicion_if: '(' inicio_cond_if expresion ')' •
+
+    $default  reduce using rule 28 (condicion_if)
+
+
+State 139
+
+   35 sentencia: IF condicion_if bloque ELSE bloque •
+
+    $default  reduce using rule 35 (sentencia)
+
+
+State 140
+
+   29 condicion_while: '(' inicio_cond_while expresion ')' •
+
+    $default  reduce using rule 29 (condicion_while)
+
+
+State 141
+
+   30 condicion_for: ';' inicio_cond_for • expresion ';' asignacion ')'
+
+    ENTERO   shift, and go to state 20
+    DECIMAL  shift, and go to state 21
+    NOT      shift, and go to state 62
+    ID       shift, and go to state 63
+    '-'      shift, and go to state 64
+    '('      shift, and go to state 65
+
+    literal    go to state 66
+    expresion  go to state 145
+
+
+State 142
+
+   37 sentencia: FOR '(' inicio_for condicion_for bloque •
+
+    $default  reduce using rule 37 (sentencia)
+
+
+State 143
+
+   50 argumentos: argumentos ',' expresion •
+   59 expresion: expresion • '+' expresion
+   60          | expresion • '-' expresion
+   61          | expresion • '*' expresion
+   62          | expresion • '/' expresion
+   63          | expresion • '%' expresion
+   64          | expresion • EQ expresion
+   65          | expresion • NE expresion
+   66          | expresion • '<' expresion
+   67          | expresion • '>' expresion
+   68          | expresion • LE expresion
+   69          | expresion • GE expresion
+   70          | expresion • AND expresion
+   71          | expresion • OR expresion
+
+    EQ   shift, and go to state 83
+    NE   shift, and go to state 84
+    LE   shift, and go to state 85
+    GE   shift, and go to state 86
+    AND  shift, and go to state 87
+    OR   shift, and go to state 88
+    '<'  shift, and go to state 89
+    '>'  shift, and go to state 90
+    '+'  shift, and go to state 91
+    '-'  shift, and go to state 92
+    '*'  shift, and go to state 93
+    '/'  shift, and go to state 94
+    '%'  shift, and go to state 95
+
+    $default  reduce using rule 50 (argumentos)
+
+
+State 144
+
+   33 sentencia: PRINTF '(' TEXTO argumentos_printf ')' ';' •
+
+    $default  reduce using rule 33 (sentencia)
+
+
+State 145
+
+   30 condicion_for: ';' inicio_cond_for expresion • ';' asignacion ')'
+   59 expresion: expresion • '+' expresion
+   60          | expresion • '-' expresion
+   61          | expresion • '*' expresion
+   62          | expresion • '/' expresion
+   63          | expresion • '%' expresion
+   64          | expresion • EQ expresion
+   65          | expresion • NE expresion
+   66          | expresion • '<' expresion
+   67          | expresion • '>' expresion
+   68          | expresion • LE expresion
+   69          | expresion • GE expresion
+   70          | expresion • AND expresion
+   71          | expresion • OR expresion
+
+    EQ   shift, and go to state 83
+    NE   shift, and go to state 84
+    LE   shift, and go to state 85
+    GE   shift, and go to state 86
+    AND  shift, and go to state 87
+    OR   shift, and go to state 88
+    '<'  shift, and go to state 89
+    '>'  shift, and go to state 90
+    '+'  shift, and go to state 91
+    '-'  shift, and go to state 92
+    '*'  shift, and go to state 93
+    '/'  shift, and go to state 94
+    '%'  shift, and go to state 95
+    ';'  shift, and go to state 146
+
+
+State 146
+
+   30 condicion_for: ';' inicio_cond_for expresion ';' • asignacion ')'
+
+    ID  shift, and go to state 51
+
+    asignacion  go to state 147
+
+
+State 147
+
+   30 condicion_for: ';' inicio_cond_for expresion ';' asignacion • ')'
+
+    ')'  shift, and go to state 148
+
+
+State 148
+
+   30 condicion_for: ';' inicio_cond_for expresion ';' asignacion ')' •
+
+    $default  reduce using rule 30 (condicion_for)

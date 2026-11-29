@@ -1,0 +1,5 @@
+---
+triple:          'arm64-apple-darwin'
+binary-path:     "/Users/axel-fmdo/Documents/Axel Docs/Escuela/Universidad/Ing. Computación/7mo Semestre/Compiladores/Códigos/Hands-on 3 Coding Flexers/analizador-ver1"
+relocations:     []
+...
